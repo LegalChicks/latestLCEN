@@ -1,0 +1,89 @@
+<div class="max-w-4xl mx-auto">
+  <div class="bg-white rounded-lg shadow-md overflow-hidden">
+    <div class="p-6 border-b">
+      <div class="flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-gray-800">My Profile</h1>
+        @if (!isEditing()) {
+          <button (click)="toggleEdit()" class="px-4 py-2 text-sm font-medium text-white bg-brand-purple rounded-md hover:bg-brand-purple-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-purple-dark">
+            Edit Profile
+          </button>
+        }
+      </div>
+    </div>
+    <div class="p-6">
+      @if (successMessage()) {
+        <div class="p-4 mb-6 text-sm text-green-700 bg-green-100 rounded-lg" role="alert">
+          {{ successMessage() }}
+        </div>
+      }
+      <form [formGroup]="profileForm" (ngSubmit)="onSave()">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+            <input type="text" id="name" formControlName="name" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-brand-purple focus:border-brand-purple sm:text-sm disabled:bg-gray-100">
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+            <input type="email" id="email" formControlName="email" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-brand-purple focus:border-brand-purple sm:text-sm disabled:bg-gray-100">
+          </div>
+           <div>
+            <label class="block text-sm font-medium text-gray-700">Member Role</label>
+            <p class="mt-2 text-gray-800 font-semibold capitalize">{{ user()?.role }}</p>
+          </div>
+           <div>
+            <label class="block text-sm font-medium text-gray-700">Member ID</label>
+            <p class="mt-2 text-gray-500 font-mono text-sm">{{ user()?.id }}</p>
+          </div>
+        </div>
+        
+        <!-- Profile Visibility Section -->
+        <div class="mt-6 pt-6 border-t">
+            <h3 class="text-lg font-medium leading-6 text-gray-900">Profile Visibility</h3>
+            <p class="mt-1 text-sm text-gray-600">Choose who can see your profile in the member directory.</p>
+            
+            @if(isEditing()) {
+              <div class="mt-4 space-y-4">
+                <div class="flex items-center">
+                  <input id="visibility-public" name="visibility" type="radio" value="public" formControlName="visibility" class="focus:ring-brand-purple h-4 w-4 text-brand-purple border-gray-300">
+                  <label for="visibility-public" class="ml-3 block text-sm font-medium text-gray-700">
+                    Public <span class="text-gray-500 font-normal">- Visible to all members in the directory.</span>
+                  </label>
+                </div>
+                 <div class="flex items-center">
+                  <input id="visibility-private" name="visibility" type="radio" value="private" formControlName="visibility" class="focus:ring-brand-purple h-4 w-4 text-brand-purple border-gray-300">
+                  <label for="visibility-private" class="ml-3 block text-sm font-medium text-gray-700">
+                    Private <span class="text-gray-500 font-normal">- Hidden from the member directory.</span>
+                  </label>
+                </div>
+              </div>
+            } @else {
+               <div class="mt-4">
+                 <span class="px-3 py-1 text-sm font-semibold rounded-full" [class.bg-green-100]="user()?.visibility === 'public'" [class.text-green-800]="user()?.visibility === 'public'" [class.bg-red-100]="user()?.visibility === 'private'" [class.text-red-800]="user()?.visibility === 'private'">
+                    {{ user()?.visibility === 'public' ? 'Public' : 'Private' }}
+                 </span>
+               </div>
+            }
+        </div>
+
+        @if (isEditing()) {
+          <div class="flex justify-end mt-8 space-x-4">
+            <button type="button" (click)="toggleEdit()" class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none">
+              Cancel
+            </button>
+            <button type="submit" [disabled]="profileForm.invalid || isSaving()" class="px-6 py-2 text-sm font-medium text-white bg-brand-gold rounded-md hover:bg-brand-gold-light focus:outline-none disabled:bg-gray-400 disabled:cursor-not-allowed">
+              @if (isSaving()) {
+                <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Saving...
+              } @else {
+                Save Changes
+              }
+            </button>
+          </div>
+        }
+      </form>
+    </div>
+  </div>
+</div>

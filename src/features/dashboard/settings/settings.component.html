@@ -1,0 +1,130 @@
+
+<div class="max-w-6xl mx-auto space-y-8">
+  <div class="pb-4 border-b">
+    <h1 class="text-3xl font-bold text-gray-800">Admin Settings</h1>
+    <p class="mt-1 text-gray-600">Manage portal preferences, appearance, and security settings.</p>
+  </div>
+
+  <!-- Success Message -->
+  @if (successMessage()) {
+    <div class="p-4 text-sm text-green-700 bg-green-100 rounded-lg shadow-sm" role="alert">
+      {{ successMessage() }}
+    </div>
+  }
+
+  <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+
+    <!-- Preferences Card -->
+    <div class="p-6 bg-white rounded-lg shadow-md">
+      <h2 class="text-xl font-bold text-gray-800">Preferences</h2>
+      <div class="mt-4 space-y-4">
+        <div>
+          <label for="language" class="block text-sm font-medium text-gray-700">Language</label>
+          <select id="language" name="language" [(ngModel)]="language" class="block w-full px-3 py-2 mt-1 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-brand-purple focus:border-brand-purple sm:text-sm">
+            <option value="en">English</option>
+            <option value="tl">Tagalog</option>
+            <option value="il">Ilocano</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appearance Card -->
+    <div class="p-6 bg-white rounded-lg shadow-md">
+      <h2 class="text-xl font-bold text-gray-800">Appearance</h2>
+      <div class="mt-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Dark Mode</label>
+            <p class="text-xs text-gray-500">Enable a dark theme for the dashboard.</p>
+          </div>
+          <button type="button" (click)="toggleDarkMode()" 
+                  class="relative inline-flex items-center h-6 rounded-full w-11 transition-colors"
+                  [class.bg-brand-purple]="darkMode()" 
+                  [class.bg-gray-200]="!darkMode()">
+            <span class="sr-only">Enable dark mode</span>
+            <span class="inline-block w-4 h-4 transform bg-white rounded-full transition-transform"
+                  [class.translate-x-6]="darkMode()" 
+                  [class.translate-x-1]="!darkMode()"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifications Card -->
+    <div class="p-6 bg-white rounded-lg shadow-md">
+      <h2 class="text-xl font-bold text-gray-800">Notifications</h2>
+      <p class="text-sm text-gray-500">Choose which email notifications you receive.</p>
+      <div class="mt-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-gray-700">New Member Signups</span>
+          <button type="button" (click)="toggleNotification('newMembers')"
+                  class="relative inline-flex items-center h-6 rounded-full w-11 transition-colors"
+                  [class.bg-brand-purple]="notifications().newMembers"
+                  [class.bg-gray-200]="!notifications().newMembers">
+            <span class="inline-block w-4 h-4 transform bg-white rounded-full transition-transform"
+                  [class.translate-x-6]="notifications().newMembers"
+                  [class.translate-x-1]="!notifications().newMembers"></span>
+          </button>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-gray-700">Weekly Summary Reports</span>
+           <button type="button" (click)="toggleNotification('weeklySummary')"
+                  class="relative inline-flex items-center h-6 rounded-full w-11 transition-colors"
+                  [class.bg-brand-purple]="notifications().weeklySummary"
+                  [class.bg-gray-200]="!notifications().weeklySummary">
+            <span class="inline-block w-4 h-4 transform bg-white rounded-full transition-transform"
+                  [class.translate-x-6]="notifications().weeklySummary"
+                  [class.translate-x-1]="!notifications().weeklySummary"></span>
+          </button>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-gray-700">Supply Hub Updates</span>
+          <button type="button" (click)="toggleNotification('supplyUpdates')"
+                  class="relative inline-flex items-center h-6 rounded-full w-11 transition-colors"
+                  [class.bg-brand-purple]="notifications().supplyUpdates"
+                  [class.bg-gray-200]="!notifications().supplyUpdates">
+            <span class="inline-block w-4 h-4 transform bg-white rounded-full transition-transform"
+                  [class.translate-x-6]="notifications().supplyUpdates"
+                  [class.translate-x-1]="!notifications().supplyUpdates"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Card -->
+    <div class="p-6 bg-white rounded-lg shadow-md">
+      <h2 class="text-xl font-bold text-gray-800">Security</h2>
+      <div class="mt-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-gray-700">Password</span>
+          <button class="px-3 py-1 text-sm font-medium text-gray-700 bg-gray-100 border border-gray-300 rounded-md hover:bg-gray-200">
+            Change Password
+          </button>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-gray-700">Two-Factor Authentication</span>
+          <span class="px-3 py-1 text-sm font-semibold text-red-800 bg-red-100 rounded-full">
+            Disabled
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Button -->
+  <div class="flex justify-end pt-6 border-t">
+    <button (click)="saveSettings()" [disabled]="isSaving()" 
+            class="flex items-center justify-center px-6 py-2 font-medium text-white bg-brand-gold rounded-md hover:bg-brand-gold-light focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-gold disabled:bg-gray-400 disabled:cursor-not-allowed">
+       @if (isSaving()) {
+          <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Saving...
+        } @else {
+          Save Changes
+        }
+    </button>
+  </div>
+</div>
